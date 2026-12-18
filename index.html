@@ -33,9 +33,24 @@
         .hidden { display: none; }
 
         /* Use the saved locations only if the live globe has not rendered. */
-        #visitor-archive { display: block; width: 136px; margin: 0 auto; }
+        #visitor-archive { display: block; width: 136px; margin: 0 auto; background: transparent; border: 0; padding: 0; cursor: zoom-in; }
         #visitor-archive svg { width: 100%; height: auto; border-radius: 50%; box-shadow: 0 5px 14px #19385b20; }
-        #clustrmaps-widget:has(.clstrm_outer, #clstr_a, iframe, canvas) + #visitor-archive { display: none; }
+        #clustrmaps-widget:has(.clstrm_outer, #clstr_a, iframe, canvas) ~ #visitor-archive { display: none; }
+        #visitor-map { box-sizing: border-box; margin: auto; width: min(960px, 94vw); max-height: 92vh; overflow: auto; padding: clamp(12px, 2.3vw, 24px); border: 0; border-radius: 18px; background: white; color: #0f172a; box-shadow: 0 18px 80px #0f172a40; }
+        #visitor-map::backdrop { background: rgb(15 23 42 / 55%); }
+        html:has(#visitor-map[open]) { overflow: hidden; }
+        #visitor-map .map-header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+        #visitor-map h2 { font-size: 18px; font-weight: 700; margin: 0; }
+        #visitor-map .map-label { border-radius: 5px; padding: 3px 7px; background: #eff6ff; color: #1d4ed8; font-size: 11px; font-weight: 600; }
+        #visitor-map .map-close { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; border: none; background: #f1f5f9; color: #334155; cursor: pointer; font-size: 24px; line-height: 1; }
+        #visitor-map .map-close:hover { background: #e2e8f0; }
+        #visitor-map .map-frame { aspect-ratio: 2 / 1; overflow: auto; border-radius: 10px; background: #e7f5ff; }
+        #visitor-map svg { display: block; width: 100%; height: auto; }
+        #visitor-map .map-frame.zoomed svg { width: 200%; max-width: none; }
+        #visitor-map .map-note { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 12px; line-height: 1.5; color: #475569; text-align: left; }
+        #visitor-map .map-note p { margin: 0; }
+        #visitor-map .map-note p::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: #059669; }
+        #visitor-zoom { flex-shrink: 0; margin-left: auto; cursor: pointer; font-weight: 600; color: #1d4ed8; padding: 6px 10px; border-radius: 6px; background: #eff6ff; }
         @keyframes visitor-rotation { to { transform: translateX(-900px); } }
         @media (prefers-reduced-motion: no-preference) {
             #visitor-strip { animation: visitor-rotation 42s linear infinite; }
@@ -134,7 +149,7 @@
                         <div class="flex gap-3 text-sm"><span class="font-bold text-blue-500 whitespace-nowrap">[01/2025]</span><p class="text-slate-700">One paper was accepted to AAAI (CCF A) with Oral presentation (Top 4%), another paper was accepted to ISBI also with Oral presentation (Top 15%)</p></div>
                         <div class="flex gap-3 text-sm"><span class="font-bold text-blue-500 whitespace-nowrap">[08/2024]</span><p class="text-slate-700">One paper was accepted to IEEE TMI (Q1, Top journal in medical imaging analysis)</p></div>
                         <div class="flex gap-3 text-sm"><span class="font-bold text-blue-500 whitespace-nowrap">[03/2024]</span><p class="text-slate-700">One paper was accepted to ICME with Oral presentation (Top 15%)</p></div>
-                        <div class="flex gap-3 text-sm"><span class="font-bold text-blue-500 whitespace-nowrap">[09/2023]</span><p class="text-slate-700">One paper was accepted to Bioinformatics (Q1, CCF A in the 2026 list)</p></div>
+                        <div class="flex gap-3 text-sm"><span class="font-bold text-blue-500 whitespace-nowrap">[09/2023]</span><p class="text-slate-700">One paper was accepted to Bioinformatics (Q1, CCF A)</p></div>
                         <div class="flex gap-3 text-sm"><span class="font-bold text-blue-500 whitespace-nowrap">[06/2023]</span><p class="text-slate-700">Two papers were accepted to MICCAI 2023 with one early accepted (Top 14%), and one paper was accepted by Nature Communications</p></div>
                     </div>
                 </details>
@@ -328,7 +343,7 @@
                             </a>
                             <span class="inline-flex flex-wrap gap-1 align-middle text-[10px]">
                                 <span class="inline-flex items-center px-1.5 py-0.5 rounded-[4px] font-bold uppercase tracking-tight bg-blue-100 text-blue-700">Q1, IF 5.5</span>
-                                <span class="inline-flex items-center px-1.5 py-0.5 rounded-[4px] font-bold uppercase tracking-tight bg-blue-100 text-blue-700" title="CCF 2026, 7th edition">CCF A</span>
+                                <span class="inline-flex items-center px-1.5 py-0.5 rounded-[4px] font-bold uppercase tracking-tight bg-blue-100 text-blue-700">CCF A</span>
                             </span>
                         </div>
                         <p class="text-slate-600 text-sm mb-1"><strong>Haifan Gong</strong>*, Yumeng Zhang*, Chenhe Dong, Yue Wang, ..., Lanxuan Liu, Jie Xu, Guanbin Li.</p>
@@ -779,8 +794,7 @@
             <script type="text/javascript" id="clstr_globe" src="https://cdn.clustrmaps.com/globe.js?d=RFw36KvhGjqV4Z6TT3tINTH5UGaAa3jQVK2psPZZa-8"></script>
         </div>
         <!-- Historic visitor locations from this site's original ClustrMaps snapshot. -->
-        <a id="visitor-archive" href="https://clustrmaps.com/site/1au8b" target="_blank" rel="noopener noreferrer" aria-label="Archived visitor locations on ClustrMaps">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
                 <defs>
                     <radialGradient id="visitor-shading" cx="37%" cy="32%" r="68%">
                         <stop offset="0" stop-color="white" stop-opacity=".2"/>
@@ -1049,6 +1063,9 @@
                         </g>
                     </g>
                 </defs>
+        </svg>
+        <button type="button" id="visitor-archive" aria-label="Enlarge archived visitor map" aria-haspopup="dialog" aria-controls="visitor-map">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" aria-hidden="true">
                 <circle cx="210" cy="210" r="210" fill="#e7f5ff"/>
                 <g transform="translate(-325 -20)">
                     <g id="visitor-strip">
@@ -1059,12 +1076,50 @@
                 <circle cx="210" cy="210" r="210" fill="url(#visitor-shading)"/>
             </svg>
             <span class="mt-2 block text-[11px] text-slate-500">Archived visitor locations</span>
-        </a>
+        </button>
         <div class="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs">
-            <a href="https://clustrmaps.com/site/1au8b" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Visitor map</a>
+            <button type="button" aria-haspopup="dialog" aria-controls="visitor-map" class="text-blue-600 hover:underline">Visitor map</button>
             <span id="busuanzi_container_site_pv" style="display: none;">Total views: <span id="busuanzi_value_site_pv"></span></span>
         </div>
         <p class="mt-4 text-[10px] uppercase tracking-widest">&copy; 2026 Haifan Gong | Last updated: Dec. 2026</p>
+        <dialog id="visitor-map" aria-labelledby="visitor-map-title" aria-describedby="visitor-legend" closedby="any">
+            <div class="map-header">
+                <h2 id="visitor-map-title">Visitor map</h2>
+                <span class="map-label">Historical data</span>
+                <button type="button" aria-label="Close visitor map" class="map-close" autofocus>&times;</button>
+            </div>
+            <div class="map-frame" tabindex="0" role="region" aria-label="Historical visitor locations">
+                <svg viewBox="0 0 900 450" role="img" aria-label="World map of archived visitor locations">
+                    <use href="#visitor-world"/>
+                </svg>
+            </div>
+            <div class="map-note">
+                <p id="visitor-legend">Visitor locations from a saved ClustrMaps snapshot</p>
+                <button type="button" id="visitor-zoom">Zoom in</button>
+            </div>
+        </dialog>
+        <script>
+            (() => {
+                const map = document.getElementById('visitor-map');
+                const frame = map.querySelector('.map-frame');
+                const zoom = document.getElementById('visitor-zoom');
+                document.querySelectorAll('[aria-controls="visitor-map"]').forEach(button => {
+                    button.addEventListener('click', () => map.showModal());
+                });
+                map.querySelector('.map-close').addEventListener('click', () => map.close());
+                zoom.addEventListener('click', () => {
+                    const enlarged = frame.classList.toggle('zoomed');
+                    zoom.textContent = enlarged ? 'Zoom out' : 'Zoom in';
+                    frame.scrollLeft = (frame.scrollWidth - frame.clientWidth) / 2;
+                    frame.scrollTop = (frame.scrollHeight - frame.clientHeight) / 2;
+                });
+                map.addEventListener('close', () => {
+                    frame.classList.remove('zoomed');
+                    zoom.textContent = 'Zoom in';
+                    map.scrollTop = 0;
+                });
+            })();
+        </script>
     </footer>
 </body>
 </html>
